@@ -1,0 +1,14 @@
+syntax = "proto3";
+package learning.shipping;
+service Shipping {
+  rpc Quote (QuoteRequest) returns (QuoteResponse);
+}
+message QuoteRequest {
+  int32 weightGrams = 1;
+  string zone = 2;
+}
+message QuoteResponse {
+  int32 costCents = 1;
+  string currency = 2;
+  int32 estimatedDays = 3;
+}
